@@ -1,0 +1,17 @@
+async function getPostAuthor() {
+    try {
+        const postResponse = await fetch("https://api.jsonplaceholder.dev/posts/1");
+        const createdPost = await postResponse.json();
+
+        const userResponse = await fetch(
+            `https://api.jsonplaceholder.dev/users/${createdPost.userId}`
+        );
+        const user = await userResponse.json();
+
+        console.log(user.name);
+    } catch (error) {
+        console.error("Something went wrong:", error);
+    }
+}
+
+getPostAuthor();
